@@ -9,6 +9,8 @@ The owner wants Codex to develop online and bring reviewed changes to the Valida
 
 The installed Codex CLI lists experimental `cloud exec`, `cloud status`, `cloud diff` and `cloud apply` commands. Its separate `codex apply --help` describes applying cloud diffs using `git apply`. The live project is not currently a Git checkout, and Git was not found in the usual locations. A supported Git installation and cloud diff application have not been tested on Validation OS. Resolve those prerequisites before relying on this workflow or changing the operating system.
 
+On 30 October an official Arm64 MinGit package passed a local, non-networked Git patch test on the Windows host. Its Git executables were signed Arm64 binaries, while its shell was x64. This does not establish that the shell, Git, authentication or cloud patch application work in Validation OS; do not add it to startup or the image without a reviewed device test.
+
 OpenAI also documents remote-control features and an Agents API self-hosted executor. Their availability on this device is untested; the API executor is a separate API service with separate billing. Do not assume that either is included in the owner's ChatGPT sign-in or start an unattended service.
 
 Sources: [Codex cloud](https://learn.chatgpt.com/docs/cloud), [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference), and [self-hosted environments](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted).
