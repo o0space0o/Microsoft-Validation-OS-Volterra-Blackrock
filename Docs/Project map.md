@@ -31,7 +31,7 @@ flowchart TD
     Matrix --> Plan[Work plan]
 ```
 
-- [Agent guide](Agent%20guide.md) and [device guide](Device%20guide.md) describe operation, PairTool, hardware and online research.
+- [Agent guide](Agent%20guide.md) and [device guide](Device%20guide.md) describe operation, project-file access, PairTool, hardware and online research.
 - [Cloud workspace](Cloud%20workspace.md) records the private repository, published cloud environment and untested device connection.
 - [Development guide](Development%20guide.md) covers visual apps, device testing and measured performance work.
 - [Hardware validation](Hardware%20validation.md) summarizes tests of the previous installation and their limitations; the owner subsequently reformatted A:.

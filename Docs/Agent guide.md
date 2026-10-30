@@ -26,6 +26,14 @@ Codex CLI runs on the device and needs network access to work with OpenAI models
 
 The desktop-shell attempt and PUvniverse and headset interfaces were retired at the owner’s request. The saved desktop goal is paused and must not be resumed automatically. Preserve PairTool and the audio and Bluetooth support.
 
+## Project files and access errors
+
+Create ordinary project outputs under the existing project and allow them to inherit their directory permissions. Avoid changing file owners, disabling inheritance or using TrustedInstaller for routine project work. Do not alter permissions on Windows system files to make cleanup easier.
+
+If a file operation fails, keep the exact non-secret error and identify whether Windows denied access or Codex rejected the command before execution. Inspect the specific file's owner and permissions when relevant. Do not assume another operating system, Defender or a particular Windows setting caused the failure. A Codex policy rejection is separate from NTFS permissions; do not repeat a rejected action through another route. Ask the owner to help with an identified access issue when administrator rights are required. Do not include credentials, private recovery data or dumps in Bin.
+
+The current installed project and sampled documents inherited normal permissions when checked from Windows; files created later may differ. The agent's full-access setting does not guarantee elevation, override Windows file permissions or prevent policy restrictions. See [cleanup](Cleanup.md).
+
 ## PairTool and headset
 
 The Microsoft-signed PairTool is part of the installed OS: use `%SystemRoot%\System32\pairtool.exe`. From Windows, the offline installation is visible on A:; when booted into Validation OS its system drive letter can differ. The installed version is 10.0.26100.9549. Do not copy the executable from another build or redistribute it.
