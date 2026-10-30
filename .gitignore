@@ -21,6 +21,7 @@
 !/Docs/Repository preparation.md
 !/Docs/Cloud workspace.md
 !/Docs/Development guide.md
+!/Docs/Performance guide.md
 !/Scripts/
 /Scripts/*
 !/Scripts/Run agent.cmd
@@ -38,6 +39,9 @@
 !/Scripts/Validation/BluetoothPair.cs
 !/Scripts/Validation/CameraTest.cs
 !/Scripts/Validation/ComputeProbe.cs
+!/Scripts/Validation/Compute benchmark.cs
+!/Scripts/Validation/Gpu activity.cs
+!/Scripts/Validation/Performance monitor.cs
 !/Scripts/Validation/Endpoint list.cs
 !/Scripts/Validation/Fix model batch.cs
 !/Scripts/Validation/Graphics check.cs
@@ -66,3 +70,4 @@
 !/Commands/
 /Commands/*
 !/Commands/Chromium.cmd
+!/Commands/Performance.cmd

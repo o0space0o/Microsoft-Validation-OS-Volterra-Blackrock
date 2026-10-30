@@ -4,11 +4,12 @@ This project is for the Microsoft Windows Dev Kit 2023 running Arm64 Validation 
 
 ## Terminal commands
 
-The application launchers in the project's Commands directory are installed in the current Validation OS project. Their hashes, command resolution and `--check` modes passed checks without opening apps or profiles. The owner confirmed startup and ChatGPT sign-in; app behavior still needs physical testing. See [fresh image](Fresh%20image.md).
+The application launchers in the project's Commands directory are installed in the current Validation OS project. Their `--check` modes do not open apps or profiles. The prior installation reached startup and ChatGPT sign-in; the 30 October deployment and performance helpers still need physical tests. See [fresh image](Fresh%20image.md).
 
 | Command | Action |
 | --- | --- |
 | [Chromium](../Commands/Chromium.cmd) | Opens Chromium at Discord with the recorded software-video-decoding option and a private user profile. |
+| [Performance](../Commands/Performance.cmd) | Shows bounded CPU and memory samples; `Performance gpu` probes GPU counters and `Performance benchmark` checks and times equivalent CPU calculations. See the [performance guide](Performance%20guide.md). |
 
 The installed terminal initializer sets PATH and CODEX_HOME before both the separate console and Codex start. These commands are available from any directory in those consoles and their child processes. The initializer belongs beside Run-agent.cmd under Volterra agent; it does not change the host Windows account's PATH.
 

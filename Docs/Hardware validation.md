@@ -24,4 +24,6 @@ An empty connected-device problem list is not proof that every capability works.
 
 ## Current installation
 
+The owner formatted A: and a newly rebuilt image was deployed on 30 October. Its offline checks passed, but it has not yet been physically booted or device-tested. The startup and sign-in confirmation below refers to the earlier image.
+
 On 29 October, the owner's photograph confirmed the new installation reached the Validation OS command prompt, but startup stopped at a missing waitnetwork batch label before launching the agent. LF-only line endings reproduced the failure in a controlled CMD check; CRLF passed with unchanged commands. After the repair, the owner confirmed that startup opened Codex and a separate terminal automatically and ChatGPT sign-in succeeded. The apps and hardware still require physical checks on this installation. The original startup error did not identify a driver or network failure.

@@ -12,7 +12,7 @@ if ($AgentRoot) {
 }
 $commandDirectory = Join-Path $project 'Commands'
 if ($project -match '[%"\r\n]') { throw 'This command check requires a path without CMD expansion characters.' }
-$commandNames = @('Chromium')
+$commandNames = @('Chromium','Performance')
 $batchFiles = @($commandNames | ForEach-Object { Join-Path $commandDirectory ($_ + '.cmd') })
 if ($AgentRoot) {
     $batchFiles += @(Join-Path $AgentRoot 'Run-agent.cmd'; Join-Path $AgentRoot 'Terminal environment.cmd'; Join-Path (Split-Path -Parent $AgentRoot) 'Windows\Diagnostics.cmd')
@@ -111,6 +111,6 @@ foreach ($name in $commandNames) {
 }
 $chromium = [IO.File]::ReadAllText((Join-Path $commandDirectory 'Chromium.cmd'))
 if ($chromium -notmatch '--disable-accelerated-video-decode' -or $chromium -match '--no-sandbox') { throw 'The Chromium command does not retain the required browser options.' }
-Write-Host 'Chromium resolves from an unrelated working directory; its --check mode passed.'
+Write-Host 'Chromium and Performance resolve from an unrelated working directory; their --check modes passed.'
 if ($AgentRoot) { Write-Host 'The candidate console also resolves its own Codex and protected sign-in directory.' }
 Write-Host 'No application, browser profile or pairing was opened. Physical application testing remains required.'
