@@ -1,0 +1,13 @@
+using System;
+using System.Runtime.InteropServices;
+[ComImport,Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")] class EndpointEnumerator {}
+[ComImport,Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IEndpointEnumerator { void EnumAudioEndpoints(int flow,uint states,out IEndpointCollection collection); void GetDefaultAudioEndpoint(int flow,int role,out IEndpoint device); void GetDevice([MarshalAs(UnmanagedType.LPWStr)] string id,out IEndpoint device); }
+[ComImport,Guid("0BD7A1BE-7A1A-44DB-8397-CC5392387B5E"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IEndpointCollection { void GetCount(out uint count); void Item(uint index,out IEndpoint device); }
+[ComImport,Guid("D666063F-1587-4E43-81F1-B948E807363F"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IEndpoint { void Activate(ref Guid iid,int context,IntPtr parameters,out IntPtr result); void OpenPropertyStore(uint access,out IPropertyStore store); void GetId(out IntPtr id); void GetState(out uint state); }
+[ComImport,Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IPropertyStore { void GetCount(out uint count); void GetAt(uint index,out PropertyKey key); void GetValue(ref PropertyKey key,out PropVariant value); }
+[StructLayout(LayoutKind.Sequential,Pack=4)] struct PropertyKey { public Guid fmtid; public uint pid; }
+[StructLayout(LayoutKind.Explicit,Size=24)] struct PropVariant { [FieldOffset(0)] public ushort type; [FieldOffset(8)] public IntPtr pointer; }
+class EndpointList {
+ [DllImport("ole32.dll")] static extern int PropVariantClear(ref PropVariant p);
+ static int Main(){try {var e=(IEndpointEnumerator)new EndpointEnumerator();for(int flow=0;flow<=1;flow++){IEndpointCollection c;e.EnumAudioEndpoints(flow,15,out c);uint count;c.GetCount(out count);for(uint i=0;i<count;i++){IEndpoint d;c.Item(i,out d);uint state;d.GetState(out state);IPropertyStore s;d.OpenPropertyStore(0,out s);var key=new PropertyKey {fmtid=new Guid("a45c254e-df1c-4efd-8020-67d146a850e0"),pid=14};PropVariant v;s.GetValue(ref key,out v);try{string name=v.type==31?Marshal.PtrToStringUni(v.pointer):"(name unavailable)";Console.WriteLine((flow==0?"render ":"capture ")+name+"; state=0x"+state.ToString("X")+" (1 active, 2 disabled, 4 not present, 8 unplugged)");}finally{PropVariantClear(ref v);Marshal.ReleaseComObject(s);Marshal.ReleaseComObject(d);}}Marshal.ReleaseComObject(c);}return 0;}catch(Exception ex){Console.WriteLine("Endpoint listing failed: 0x"+ex.HResult.ToString("X8")+" "+ex.Message);return 1;}}
+}

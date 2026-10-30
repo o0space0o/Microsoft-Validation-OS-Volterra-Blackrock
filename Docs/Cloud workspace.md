@@ -1,0 +1,14 @@
+# Cloud workspace
+
+The owner wants Codex to develop online and bring reviewed changes to the Validation OS device. The owner's GitHub repository has been verified private and accessible. The Codex cloud environment and the device connection have not been configured.
+
+1. Review the source and Markdown intended for sharing. Keep credentials, sign-in state, private recovery data, device identifiers, dumps, vendor drivers and images out of Git.
+2. Connect the private repository to a published Codex cloud environment. Review the selected repository contents and access before the first push.
+3. Run development tasks in the cloud environment and review their changes and tests. Cloud tasks use a separate workspace: they cannot directly inspect this device, its current drivers or its sign-in state.
+4. Bring reviewed changes into a compatible local project on Validation OS, then have the in-OS agent apply and verify any device changes with the owner. Do not assume a cloud task has installed or tested drivers.
+
+The installed Codex CLI lists experimental `cloud exec`, `cloud status`, `cloud diff` and `cloud apply` commands. An environment is required, and cloud access, patch application and Git on this Validation OS installation have not been tested. The live project is not currently a Git checkout. Resolve those prerequisites before relying on this workflow or changing the operating system.
+
+OpenAI also documents remote-control features and an Agents API self-hosted executor. Their availability on this device is untested; the API executor is a separate API service with separate billing. Do not assume that either is included in the owner's ChatGPT sign-in or start an unattended service.
+
+Sources: [Codex cloud](https://learn.chatgpt.com/docs/cloud), [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference), and [self-hosted environments](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted).

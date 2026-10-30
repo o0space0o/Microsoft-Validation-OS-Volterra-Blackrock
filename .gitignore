@@ -1,0 +1,67 @@
+# Default deny: explicitly include reviewed source and documentation.
+/*
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/Readme.md
+!/Docs/
+/Docs/*
+!/Docs/Agent guide.md
+!/Docs/Device guide.md
+!/Docs/Discord video.md
+!/Docs/Project map.md
+!/Docs/Hardware validation.md
+
+!/Docs/Compute guide.md
+!/Docs/Fresh image.md
+!/Docs/First boot.md
+!/Docs/Work plan.md
+!/Docs/Scripts.md
+!/Docs/Cleanup.md
+!/Docs/Repository preparation.md
+!/Docs/Cloud workspace.md
+!/Scripts/
+/Scripts/*
+!/Scripts/Run agent.cmd
+!/Scripts/Run Chromium without accelerated video.cmd
+!/Scripts/Collect diagnostics.cmd
+!/Scripts/Terminal environment.cmd
+!/Scripts/Check terminal commands.ps1
+!/Scripts/Check startup.ps1
+!/Scripts/Agent probe.c
+!/Scripts/Plain login.c
+!/Scripts/Validation/
+/Scripts/Validation/*
+!/Scripts/Validation/Audio check.cs
+!/Scripts/Validation/Bluetooth reconnect.cs
+!/Scripts/Validation/BluetoothPair.cs
+!/Scripts/Validation/CameraTest.cs
+!/Scripts/Validation/ComputeProbe.cs
+!/Scripts/Validation/Endpoint list.cs
+!/Scripts/Validation/Fix model batch.cs
+!/Scripts/Validation/Graphics check.cs
+!/Scripts/Validation/Headset reconnect.cs
+!/Scripts/Validation/Model fetch.cs
+!/Scripts/Validation/NvmeHealth.cs
+!/Scripts/Validation/Onnx inputs.cs
+!/Scripts/Validation/Onnx version.cs
+!/Scripts/Validation/Pe imports.cs
+!/Scripts/Validation/PowerMeterProbe.cs
+!/Scripts/Validation/Qnn extract.cs
+!/Scripts/Validation/Qnn package probe.cs
+!/Scripts/Validation/Qnn test.cs
+!/Scripts/Validation/Signature check.cs
+!/Scripts/Validation/Storage check.cs
+!/Scripts/Validation/Synthetic model.cs
+!/Scripts/Validation/Test data inspect.cs
+!/Scripts/Validation/Test runner extract.cs
+!/Scripts/Validation/ThermalProbe.cs
+!/Scripts/Validation/Vc runtime probe.cs
+!/Scripts/Validation/Volume identity.cs
+!/Scripts/Validation/WifiTest.cs
+!/Config/
+/Config/*
+!/Config/Feature packages.txt
+!/Commands/
+/Commands/*
+!/Commands/Chromium.cmd
