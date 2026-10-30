@@ -7,7 +7,7 @@ The owner wants Codex to develop online and bring reviewed changes to the Valida
 3. Run development tasks in the cloud environment and review their changes and tests. Cloud tasks use a separate workspace: they cannot directly inspect this device, its current drivers or its sign-in state.
 4. Bring reviewed changes into a compatible local project on Validation OS, then have the in-OS agent apply and verify any device changes with the owner. Do not assume a cloud task has installed or tested drivers.
 
-The installed Codex CLI lists experimental `cloud exec`, `cloud status`, `cloud diff` and `cloud apply` commands. An environment is required, and cloud access, patch application and Git on this Validation OS installation have not been tested. The live project is not currently a Git checkout. Resolve those prerequisites before relying on this workflow or changing the operating system.
+The installed Codex CLI lists experimental `cloud exec`, `cloud status`, `cloud diff` and `cloud apply` commands. Its separate `codex apply --help` describes applying cloud diffs using `git apply`. The live project is not currently a Git checkout, and Git was not found in the usual locations. A supported Git installation and cloud diff application have not been tested on Validation OS. Resolve those prerequisites before relying on this workflow or changing the operating system.
 
 OpenAI also documents remote-control features and an Agents API self-hosted executor. Their availability on this device is untested; the API executor is a separate API service with separate billing. Do not assume that either is included in the owner's ChatGPT sign-in or start an unattended service.
 
