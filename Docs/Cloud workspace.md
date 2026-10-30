@@ -1,9 +1,9 @@
 # Cloud workspace
 
-The owner wants Codex to develop online and bring reviewed changes to the Validation OS device. The owner's GitHub repository has been verified private and accessible. The Codex cloud environment and the device connection have not been configured.
+The owner wants Codex to develop online and bring reviewed changes to the Validation OS device. The owner's GitHub repository has been verified private and accessible. On 30 October the owner reported the Codex cloud environment published; a new cloud task and the device connection remain untested.
 
 1. Review the source and Markdown intended for sharing. Keep credentials, sign-in state, private recovery data, device identifiers, dumps, vendor drivers and images out of Git.
-2. Connect the private repository to a published Codex cloud environment. Review the selected repository contents and access before the first push.
+2. Keep the private repository connected to the published Codex cloud environment and review repository contents before sharing further changes.
 3. Run development tasks in the cloud environment and review their changes and tests. Cloud tasks use a separate workspace: they cannot directly inspect this device, its current drivers or its sign-in state.
 4. Bring reviewed changes into a compatible local project on Validation OS, then have the in-OS agent apply and verify any device changes with the owner. Do not assume a cloud task has installed or tested drivers.
 
