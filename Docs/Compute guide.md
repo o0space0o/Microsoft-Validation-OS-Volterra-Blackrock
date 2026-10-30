@@ -6,6 +6,12 @@ For a basic check, SyntheticModel.exe creates a small quantized ReLU model and k
 
 A small QNN HTP inference has produced its expected output. The larger mixed QNN/CPU MobileNet model produced an incorrect reference result, so do not rely on that path without further investigation. A successful session, a started DSP device, or CPU fallback does not establish correct NPU inference. Check provider assignment and compare model output with independently known values. Follow the owner’s request and avoid saving test traces.
 
+## Windows host check
+
+On 30 October 2026, the synthetic test was run from the new A: project while booted into Windows. Its single optimized node was assigned to the QNN execution provider, QNN graph execution succeeded, and the test's expected output matched. The CPU provider was also registered; assignment of this node does not mean the entire application performed no CPU work. The QNN runtime folder's file hashes were unchanged after the test. This is a Windows host result, not a physical test of the new Validation OS installation or a measurement of NPU performance.
+
+On the device, from the project root, `Scripts\QnnTest.exe synthetic` runs this bounded check if the system's Windows directory is on C:. The current helper hardcodes that system path and requires exactly one matching FastRPC library; verify these conditions before running it. Do not assume the larger model is correct because this test passed.
+
 The small test assigned its optimized graph to QNN and matched its four expected values. The [MobileNet v2 QDQ reference](https://github.com/onnx/models/blob/main/validated/vision/classification/mobilenet/README.md) passed on CPU after fixing the input batch size to one, but the mixed QNN/CPU run failed 863 of 1,000 reference values. `QnnTest.exe reference` runs that comparison; the required fixed-batch model and reference tensors must be present. Unsupported operators prevented the tested model from running with CPU fallback disabled.
 
 The project-local runtime was obtained from [Microsoft.ML.OnnxRuntime.QNN 1.18.0](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime.QNN/1.18.0). For provider options and limitations, see [ONNX Runtime's QNN documentation](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html). Validate download integrity, licensing and compatibility before use or redistribution.

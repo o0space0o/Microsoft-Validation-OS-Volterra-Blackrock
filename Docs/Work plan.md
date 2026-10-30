@@ -12,7 +12,7 @@ The owner retired the desktop-shell attempt, PUvniverse and headset interfaces. 
 
 After a reviewed deployment, work with the owner to check Ethernet and Wi-Fi, Chromium group video, TV audio and headset playback and capture. Pair only the requested headset and only when needed. Previous tests establish limited results, not complete driver coverage; INF identity checks alone do not authenticate every driver binary.
 
-The tiny QNN HTP test passed its expected output, while the larger mixed QNN/CPU MobileNet reference failed. Investigate that mismatch before relying on the path. Verify sensor readings and any other device functions the owner needs. Record results and limitations in concise Markdown; the [project map](Project%20map.md) is a navigation graph, not a trained neural network.
+The tiny QNN HTP test passed its expected output in the previous installation and again on the Windows host; it has not yet been retested in the current Validation OS. The larger mixed QNN/CPU MobileNet reference failed. Investigate that mismatch before relying on the path. Verify sensor readings and any other device functions the owner needs. Record results and limitations in concise Markdown; the [project map](Project%20map.md) is a navigation graph, not a trained neural network.
 
 Use the [performance guide](Performance%20guide.md) to test the new bounded console helpers on the current installation. Establish CPU and memory baselines, check whether GPU counters are available, and verify a correct NPU workload before comparing compute performance. Build application experiments around measured needs; do not promise improvements before comparing results.
 
