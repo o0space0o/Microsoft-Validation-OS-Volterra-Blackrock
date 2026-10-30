@@ -2,6 +2,8 @@
 
 Updated 30 October 2026. Current physical-test results are in [hardware validation](Hardware%20validation.md). Work with the owner on the next priority rather than repeating successful pairing at every startup.
 
+The 30 October full source build completed as a separate Arm64 candidate. Its recorded WIM hash matches the file, but it has not been deployed or physically booted. The earlier DISM 87 cause remains unknown. The candidate does not yet include a tested Git or cloud connection; verify its contents and prepare a separately reviewed deployment before formatting A:.
+
 On 30 October the owner retired the desktop-shell attempt and the PUvniverse and headset interfaces, and requested a private online Codex workspace connected to Validation OS. The saved in-OS desktop goal remains paused; do not resume it automatically. Preserve the live installation, sign-in, drivers, audio, Bluetooth support and PairTool. The [cloud workspace](Cloud%20workspace.md) records the unconfigured workflow and its limits.
 
 Current priority: physically validate the disk-based installation deployed on 29 October with Chromium and Codex. DISM application, installed file and driver INF checks, and terminal command checks passed. Boot inventories and partition layout stayed unchanged. The owner chose fresh sign-ins and confirmed that Codex and a separate terminal opened automatically and ChatGPT sign-in succeeded after the repair. Check Chromium video, TV audio and headset playback/capture with the owner. See [fresh image](Fresh%20image.md) for composition and limits.
