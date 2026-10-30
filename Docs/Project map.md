@@ -32,7 +32,7 @@ flowchart TD
 ```
 
 - [Agent guide](Agent%20guide.md) and [device guide](Device%20guide.md) describe operation, PairTool, hardware and online research.
-- [Cloud workspace](Cloud%20workspace.md) records the planned private repository, cloud workflow and untested device connection.
+- [Cloud workspace](Cloud%20workspace.md) records the private repository, published cloud environment and untested device connection.
 - [Hardware validation](Hardware%20validation.md) summarizes tests of the previous installation and their limitations; the owner subsequently reformatted A:.
 - [Discord incoming video](Discord%20video.md) records the successful group-video check and remaining limitations.
 - [Compute guide](Compute%20guide.md) explains the QNN path and its known accuracy limitation.
