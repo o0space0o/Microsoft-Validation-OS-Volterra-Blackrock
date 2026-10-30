@@ -1,6 +1,6 @@
 # Scripts
 
-Windows source note: the builder and input checker were updated for the reduced app set; no new candidate has been verified. The pinned deployment still targets the earlier image and must not be used for a new candidate without review.
+The pinned older deployment script targets an earlier image and must not be used for a new candidate without a separate review.
 
 Scripts/Validation in the Windows project contains source copied from the successful in-OS session. The candidate stages compiled helpers and the local QNN test runtime under its project's Scripts directory. Helpers test audio, Bluetooth, networking, graphics, storage, camera, sensors and compute; see [hardware validation](Hardware%20validation.md) and [compute guide](Compute%20guide.md). Audio captures are short and in memory.
 
@@ -12,7 +12,7 @@ The installed project's Commands directory contains the [Chromium](../Commands/C
 
 `Chromium --check` verifies the executable without opening an app. The [agent guide](Agent%20guide.md) gives a CMD built-in check for command resolution; this Validation OS installation lacks `where.exe`. Chromium retains its private profile and `--disable-accelerated-video-decode`; its default opens Discord. See [Discord incoming video](Discord%20video.md).
 
-Scripts/Build fresh candidate.ps1 uses GenImage directly with the original ISO, verified package list, retained drivers, local application inputs and selected documents. It was updated to stage Chromium and the required helpers without the retired interfaces, and does not deploy to A:. A new candidate has not been verified. Full source regeneration previously stopped at DISM initialization error 87; its cause remains unconfirmed.
+Scripts/Build fresh candidate.ps1 uses GenImage directly with the original ISO, verified package list, retained drivers, local application inputs and selected documents. It stages Chromium and the required helpers without the retired interfaces and does not deploy to A:. One 30 October source build completed and passed its initial offline inspection; the owner requested a further rebuild. An earlier full regeneration stopped at DISM initialization error 87; its cause remains unconfirmed.
 
 Scripts/Deploy fresh candidate.ps1 is pinned to the current reviewed candidate and target partition. It deployed that image on 29 October 2026, checked installed files, driver INFs and commands, and verified unchanged boot inventories and partition layout. It requires an empty target and does not format partitions or modify BCD; it is not a general reinstall command. Both scripts require administrator image servicing, are excluded from the public repository and are not portable installers. The retired interface decisions and subsequent live changes are not incorporated into that pinned image. See [fresh image](Fresh%20image.md).
 

@@ -1,12 +1,10 @@
 # Boot and agent
 
-Windows source note: this guide describes the live Validation OS project and its current direction. The retained image and older Windows-side launchers and scripts predate the retirement and preview changes; the pinned candidate is not a minimal image. A future image and deployment require a separate review and verification.
+The disk-based image deployed to A: on 29 October 2026 was checked offline. The owner's first-boot photograph shows that Validation OS reached its command prompt, but startup stopped at the backward jump to `waitnetwork`. The batch file used LF-only line endings. A controlled CMD reproduction failed with the same message; changing only its line endings to CRLF passed. After the repair, the owner confirmed that Codex and a separate terminal opened automatically and ChatGPT sign-in succeeded. The previous installation's hardware results are in [hardware validation](Hardware%20validation.md). See [fresh image](Fresh%20image.md).
 
-The current disk-based image was deployed to A: and checked offline on 29 October 2026. The owner's first-boot photograph shows that Validation OS reached its command prompt, but startup stopped at the backward jump to `waitnetwork`. The batch file used LF-only line endings. A controlled CMD reproduction failed with the same message; changing only its line endings to CRLF passed. After the repair, the owner confirmed that Codex and a separate terminal opened automatically and ChatGPT sign-in succeeded. The previous installation's hardware results are in [hardware validation](Hardware%20validation.md). See [fresh image](Fresh%20image.md).
+The CRLF repair was deployed to A: and included in the 30 October candidate. Command resolution and simulated startup paths passed with the installed Validation OS command processor. No QEMU guest boot was performed. These checks do not start the real agent or applications, and they do not verify a later candidate.
 
-The CRLF repair has now been deployed to A: and included in the rebuilt candidate. Command resolution and simulated startup paths passed with the installed Validation OS command processor. No QEMU guest boot was performed. These checks do not start the real agent or applications.
-
-For the physical retest:
+After a separately verified image has been deployed, perform the physical retest:
 
 1. Save work, connect the display and keyboard, and restart normally.
 2. Select Microsoft Validation OS in Windows Boot Manager. The recorded Windows 11 entry was the default. Do not change other boot entries.

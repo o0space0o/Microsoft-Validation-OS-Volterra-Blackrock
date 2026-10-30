@@ -1,7 +1,5 @@
 # Agent guide
 
-Windows source note: this guide describes the live Validation OS project and its current direction. The retained image and older Windows-side launchers and scripts predate the retirement and preview changes; the pinned candidate is not a minimal image. A future image and deployment require a separate review and verification.
-
 This project is for the Microsoft Windows Dev Kit 2023 running Arm64 Validation OS. Begin with the [project map](Project%20map.md), [device guide](Device%20guide.md), [hardware validation](Hardware%20validation.md) and [work plan](Work%20plan.md). Work with the owner and preserve Windows, Linux, recovery, boot entries, active sign-in state and installed drivers.
 
 ## Terminal commands

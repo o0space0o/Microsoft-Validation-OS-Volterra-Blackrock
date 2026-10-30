@@ -1,7 +1,5 @@
 # Project map
 
-Windows source note: this guide describes the live Validation OS project and its current direction. The retained image and older Windows-side launchers and scripts predate the retirement and preview changes; the pinned candidate is not a minimal image. A future image and deployment require a separate review and verification.
-
 This is a linked navigation graph, not a trained neural network or semantic index.
 
 ```mermaid
@@ -14,6 +12,8 @@ flowchart TD
     Device --> Compute[CPU and NPU]
     Device --> Video[Discord incoming video]
     Device --> Agent[Online agent]
+    Device --> Development[App development and performance]
+    Development --> Plan
     Agent --> Guide[Agent guide]
     Agent --> Video
     Boot --> Image[Current disk-based installation]
@@ -33,6 +33,7 @@ flowchart TD
 
 - [Agent guide](Agent%20guide.md) and [device guide](Device%20guide.md) describe operation, PairTool, hardware and online research.
 - [Cloud workspace](Cloud%20workspace.md) records the private repository, published cloud environment and untested device connection.
+- [Development guide](Development%20guide.md) covers visual apps, device testing and measured performance work.
 - [Hardware validation](Hardware%20validation.md) summarizes tests of the previous installation and their limitations; the owner subsequently reformatted A:.
 - [Discord incoming video](Discord%20video.md) records the successful group-video check and remaining limitations.
 - [Compute guide](Compute%20guide.md) explains the QNN path and its known accuracy limitation.
