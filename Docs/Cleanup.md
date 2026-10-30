@@ -1,5 +1,7 @@
 # Cleanup
 
+On 30 October the rebuilt image passed offline inspection. Two duplicate package sets, duplicate package lists, a retired headset interface, an unused public model/runtime set and a redundant Git archive were hash-checked and moved to Documents/Bin. The source ISO, current image, retained drivers and extracted Git test package remain. Older image and recovery material remain pending review; previously blocked desktop and Git test fixtures were not moved. These moves do not free space until the owner empties Bin.
+
 Updated 29 October 2026. Documentation records actual results in Markdown; do not recreate raw evidence archives.
 
 The downloaded QNN NuGet package and Visual C++ runtime VSIX were copied to Documents/Bin and SHA-256 verified before their copies on the Validation OS volume were removed. The extracted local runtime and model tests remain for the unresolved NPU accuracy investigation. The QNN package hash matches the recorded source hash; the extracted files have not been replaced.
