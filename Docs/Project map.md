@@ -36,7 +36,7 @@ flowchart TD
 
 - [Agent guide](Agent%20guide.md) and [device guide](Device%20guide.md) describe operation, project-file access, PairTool, hardware and online research.
 - [Cloud workspace](Cloud%20workspace.md) records the private repository, published cloud environment and untested device connection.
-- [Development guide](Development%20guide.md) covers visual apps, device testing and measured performance work.
+- [Development guide](Development%20guide.md) covers award-recognized interface design methods, candidate Windows graphics approaches, device testing and measured performance work.
 - [Performance guide](Performance%20guide.md) explains the console monitor, GPU counter probe, CPU calculation benchmark and NPU validation path.
 - [Hardware validation](Hardware%20validation.md) summarizes tests of the previous installation and their limitations; the owner subsequently reformatted A:.
 - [Discord incoming video](Discord%20video.md) records the successful group-video check and remaining limitations.
